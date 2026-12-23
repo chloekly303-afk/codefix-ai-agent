@@ -19,7 +19,7 @@
 
 > 网页应用本体是 Vue3 + FastAPI 全栈项目，需要后端真实执行 Python 代码，因此不在 Pages 上运行，按下方「快速开始」本地一键启动即可完整演示。
 
-![首页](codefix-demo-report/assets/homepage_viewport.jpg)
+![首页](docs/assets/homepage_viewport.jpg)
 
 ## 核心能力
 
@@ -30,7 +30,7 @@
 - **知识点绑定**：报告自动关联 Python 基础、数据结构、操作系统、计算机网络知识点卡片。
 - **可追溯**：订单与报告持久化，历史记录可回看、可对账。
 
-![诊断报告](codefix-demo-report/assets/diagnosis_report.jpg)
+![诊断报告](docs/assets/diagnosis_report.jpg)
 
 ## 技术栈
 
@@ -88,7 +88,7 @@ $env:CODEFIX_PRICE="9.9"
 │   ├── backend/                 # FastAPI：订单状态机、诊断、支付回调、知识点
 │   ├── start.bat / start.ps1    # Windows 一键启动
 │   └── README.md                # 完整技术文档（架构、API、演示脚本、答辩稿）
-├── codefix-demo-report/         # 演示汇报静态页（GitHub Pages 部署来源）
+├── docs/                        # 演示汇报静态页（GitHub Pages 部署来源，main 分支 /docs）
 ├── 2026-11-18/payathon-submission/  # 参赛材料：作品简介、使用说明、截图、Skill 包
 └── 选定赛道.docx                # 赛题与赛道说明
 ```
