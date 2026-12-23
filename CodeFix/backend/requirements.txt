@@ -1,0 +1,8 @@
+# CodeFix 后端依赖
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.27
+pydantic>=2.6
+
+# 真实支付宝支付（PAY_MODE=real 时再安装，mock 演示无需）
+# alipay-sdk-python>=3.3.0

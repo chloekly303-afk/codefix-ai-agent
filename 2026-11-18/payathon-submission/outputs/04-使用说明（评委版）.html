@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeFix 使用说明（评委版）</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #f2f0ea;
+    --ink: #1d2422;
+    --muted: #64706c;
+    --rule: #e1ddd4;
+    --accent: #0f766e;
+    --warn: #b45309;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .page { max-width: 940px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+  .masthead { display: flex; align-items: center; gap: 1.1rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--rule); }
+  .masthead img { width: 76px; height: 76px; border-radius: 16px; flex: none; }
+  .masthead .kicker { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; }
+  .masthead h1 { font-size: 1.9rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .masthead p { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .lede {
+    margin: 1.6rem 0 0.5rem;
+    padding: 1rem 1.2rem;
+    background: rgba(15, 118, 110, 0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.94rem;
+    color: #2b3532;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  h2 .num { font-size: 0.8rem; color: var(--accent); font-weight: 400; letter-spacing: 0.08em; }
+  h3 { font-size: 1rem; margin: 1.8rem 0 0.6rem; }
+  p { margin-bottom: 0.8rem; color: #2b3532; }
+  strong { font-weight: 700; }
+
+  ol, ul { margin: 0.4rem 0 1rem 1.35rem; }
+  li { margin-bottom: 0.4rem; }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 1rem 0 1.4rem;
+  }
+  .meta div { background: var(--bg); padding: 0.8rem 0.9rem; }
+  .meta .label { font-size: 0.72rem; color: var(--muted); }
+  .meta .value { font-size: 0.88rem; font-weight: 700; margin-top: 0.15rem; }
+
+  .steps { list-style: none; margin: 1rem 0; padding: 0; counter-reset: s; }
+  .steps li {
+    position: relative; margin: 0 0 0.9rem 0.8rem; padding: 0 0 0.9rem 2.3rem;
+    border-left: 2px solid var(--rule);
+  }
+  .steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .steps li::before {
+    counter-increment: s; content: counter(s);
+    position: absolute; left: -0.9rem; top: 0;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps .t { font-weight: 700; }
+
+  .shot {
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+  }
+  .shot img { width: 100%; height: auto; display: block; }
+  .shot figcaption { font-size: 0.78rem; color: var(--muted); padding: 0.55rem 0.8rem; border-top: 1px solid var(--rule); background: var(--surface); }
+  .shot figcaption b { color: var(--ink); }
+
+  .callout { border-left: 3px solid var(--warn); background: rgba(180, 83, 9, 0.06); padding: 0.8rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.88rem; margin: 1rem 0; }
+  .callout strong { color: var(--ink); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); margin: 1rem 0 1.2rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 560px; }
+  th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { background: var(--surface); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+
+  .note { font-size: 0.82rem; color: var(--muted); }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .page { padding: 1.5rem 1rem 2.5rem; }
+    .meta { grid-template-columns: 1fr; }
+    .masthead h1 { font-size: 1.5rem; }
+    .masthead img { width: 60px; height: 60px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    .shot, .meta, .table-wrap { break-inside: avoid; }
+    .shot img { max-height: 10cm; object-fit: contain; background: #fff; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <img src="作品图标-512.png" alt="CodeFix 图标">
+    <div>
+      <div class="kicker">PAYATHON 2026 · SKILL PAY</div>
+      <h1>CodeFix 使用说明（评委版）</h1>
+      <p>从访问页面到完成 ¥9.9 买断支付、查看诊断报告，约 2–3 分钟。</p>
+    </div>
+  </header>
+
+  <p class="lede">
+    本说明用于快速体验 CodeFix 的完整闭环：<strong>访问页面 → 提交代码 → 完成 ¥9.9 买断支付 → 查看诊断报告</strong>。
+    支付 ¥9.9 一次买断，永久使用，之后诊断不再收费。演示使用 mock 支付模式，不会产生真实资金往来。
+  </p>
+
+  <h2><span class="num">01</span>如何访问</h2>
+  <div class="meta">
+    <div><div class="label">演示地址</div><div class="value">https://eds-phone-virtue-returns.trycloudflare.com/#/</div></div>
+    <div><div class="label">访问方式</div><div class="value">浏览器直接打开，无需安装</div></div>
+    <div><div class="label">运行环境</div><div class="value">任意现代浏览器（桌面 / 手机）</div></div>
+  </div>
+  <ol class="steps">
+    <li><span class="t">打开演示地址</span>：在浏览器中访问报名表所填的 Skill 链接，即上述地址，无需安装依赖或启动脚本。</li>
+    <li><span class="t">进入首页</span>：看到 CodeFix 首页即表示服务正常，点击“立即诊断”进入代码输入页。</li>
+    <li><span class="t">若页面未刷新</span>：按 <code>Ctrl + F5</code> 强制刷新；若链接暂时无法打开，请稍后重试。</li>
+  </ol>
+
+  <h2><span class="num">02</span>如何完成 ¥9.9 买断支付</h2>
+  <div class="callout">
+    <strong>收费方式：支付 ¥9.9 一次买断，永久使用，之后诊断不再收费。</strong>未付费用户发起诊断会被服务端以 402 拦截；支付成功一次后永久解锁。
+  </div>
+  <ol class="steps">
+    <li><span class="t">进入代码输入页</span>：在首页点击“立即诊断 · ¥9.9”。</li>
+    <li><span class="t">填入代码</span>：粘贴会报错的 Python 代码，或点击右侧示例卡片，例如“成绩统计：除零错误”。</li>
+    <li><span class="t">发起支付</span>：点击“立即支付并诊断 · ¥9.9”，弹出支付宝支付弹层，核对金额与订单号。</li>
+    <li><span class="t">完成支付</span>：本地演示点击“模拟支付成功（演示）”；真实支付宝模式则扫码支付并等待异步通知回调。</li>
+    <li><span class="t">自动进入报告</span>：支付成功后页面自动跳转，智能体开始执行代码并生成诊断报告。</li>
+  </ol>
+
+  <figure class="shot">
+    <img src="作品图片/01-首页.png" alt="CodeFix 首页">
+    <figcaption><b>首页</b> · 价值主张、三步流程与一次买断计费说明，点击“立即诊断”进入代码输入。</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="作品图片/02-代码输入.png" alt="代码输入页">
+    <figcaption><b>代码输入页</b> · 粘贴代码或选择示例，右侧显示 ¥9.9 一次买断价格与支付入口。</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="作品图片/03-支付弹层.jpg" alt="支付宝支付弹层">
+    <figcaption><b>支付弹层</b> · 显示订单号、金额与收款码；本地演示点击“模拟支付成功（演示）”。</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="作品图片/03b-诊断进度.png" alt="诊断进度">
+    <figcaption><b>诊断进度</b> · 支付成功即永久解锁，四步进度展示 Agent 真实执行、捕获异常、分析根因与验证修复。</figcaption>
+  </figure>
+
+  <h2><span class="num">03</span>支付后如何使用</h2>
+  <p>报告页会依次展示：支付凭证（状态、金额、方式、交易号、时间）、捕获到的异常（类型、消息、行号、耗时）、一句话结论与根因分析、原始代码定位、修复代码、<strong>复跑验证输出</strong>，以及相关课程知识点。</p>
+  <div class="callout">
+    <strong>修复是否可信？</strong>修复代码会再次真实运行，只有复跑通过才标记“修复已验证”，并在报告中展示复跑输出。
+  </div>
+  <ol class="steps">
+    <li><span class="t">查看诊断结论</span>：重点关注异常类型、出错行号与一句话结论。</li>
+    <li><span class="t">对照修复代码</span>：报告给出完整可运行代码与修复策略。</li>
+    <li><span class="t">查看复跑结果</span>：确认“✓ 复跑验证通过”后再使用。</li>
+    <li><span class="t">导出与回看</span>：点击“下载报告”导出 Markdown；在“历史记录”中回看全部诊断。</li>
+  </ol>
+
+  <figure class="shot">
+    <img src="作品图片/04-诊断报告.png" alt="诊断报告页">
+    <figcaption><b>诊断报告</b> · 支付凭证、异常概览、根因分析与修复状态一屏可见。</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="作品图片/05-历史记录.png" alt="历史记录页">
+    <figcaption><b>历史记录</b> · 累计诊断、复跑通过与累计支付统计，逐条可回到报告。</figcaption>
+  </figure>
+
+  <h3>关于重复查看与重复提交</h3>
+  <p>同一份报告重复打开时，服务端直接返回已生成的结果；同一段代码重复提交会命中缓存，直接返回旧报告，<strong>不会重复扣费，也不会重复调用模型</strong>。未付费用户调用诊断会被服务端以 402 拒绝；支付成功一次后永久解锁，诊断中的并发请求返回 409。</p>
+
+  <h2><span class="num">04</span>常见问题</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>问题</th><th>处理方式</th></tr></thead>
+      <tbody>
+        <tr><td>打开页面是旧版本</td><td>按 <code>Ctrl + F5</code> 强制刷新</td></tr>
+        <tr><td>链接暂时打不开</td><td>稍后重试或更换浏览器；链接对应服务需保持在线</td></tr>
+        <tr><td>没有配置 DeepSeek 密钥</td><td>自动使用本地规则引擎，报告标注“本地规则引擎（演示模式）”</td></tr>
+        <tr><td>支付后没有自动跳转</td><td>刷新页面，或从“历史记录”进入对应报告</td></tr>
+        <tr><td>支付后再次诊断是否还要付费</td><td>不需要，支付 ¥9.9 一次买断后永久使用，之后诊断不再收费</td></tr>
+        <tr><td>想体验真实支付宝</td><td>需自行配置 <code>ALIPAY_MODE=real</code> 与商户参数；评委演示无需配置</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="num">05</span>材料与安全说明</h2>
+  <ul>
+    <li>当前演示使用 <strong>mock 支付模式</strong>，不会产生真实资金往来，也不会生成真实支付宝交易号。</li>
+    <li>本材料不包含任何密钥、商户号或生产凭证，真实支付参数均通过环境变量注入。</li>
+    <li>“支付宝交易号”由参赛者本人按实际支付情况填写；Skill 链接使用上方演示地址，评委可直接访问。</li>
+  </ul>
+
+  <footer>
+    CodeFix · 支付宝 PAYATHON 2026 · Skill Pay 赛道<br>
+    本说明中的截图均取自本地演示环境的真实页面状态。
+  </footer>
+</div>
+</body>
+</html>

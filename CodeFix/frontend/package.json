@@ -1,0 +1,21 @@
+{
+  "name": "codefix-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CodeFix · AI 代码诊断智能体（支付宝 PAYATHON 2026 · Skill Pay）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7"
+  }
+}

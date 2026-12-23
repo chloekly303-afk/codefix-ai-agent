@@ -1,0 +1,34 @@
+# ---- 依赖 ----
+CodeFix/.venv/
+**/node_modules/
+
+# ---- Python 缓存 ----
+**/__pycache__/
+*.py[cod]
+
+# ---- 构建产物 ----
+CodeFix/frontend/dist/
+
+# ---- 运行时数据与日志 ----
+CodeFix/backend/data/
+*.log
+
+# ---- 本地临时文件 / 工具缓存 ----
+netstat-*.txt
+tunnel_*.txt
+.screenshots/
+.trae-html-share-packages/
+.trae/
+
+# ---- 截图脚本的浏览器缓存目录 ----
+2026-11-18/payathon-submission/work/chrome-profile/
+2026-11-18/payathon-submission/work/p*/
+2026-11-18/payathon-submission/work/pkg-*/
+2026-11-18/payathon-submission/work/verify-usage/
+
+# ---- 压缩包 ----
+*.zip
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db

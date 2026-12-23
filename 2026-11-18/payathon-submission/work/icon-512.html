@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 512px; height: 512px; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg width="512" height="512" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11867C"/>
+      <stop offset="1" stop-color="#0B5F58"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.16" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- code brackets -->
+  <g fill="#ffffff" font-family="Consolas, 'Cascadia Mono', monospace" font-weight="700" text-anchor="middle">
+    <text x="250" y="540" font-size="300">&lt;</text>
+    <text x="430" y="540" font-size="300">/</text>
+    <text x="610" y="540" font-size="300">&gt;</text>
+  </g>
+
+  <!-- magnifier: diagnosis -->
+  <g>
+    <circle cx="780" cy="720" r="132" fill="#ffffff" fill-opacity="0.10"/>
+    <circle cx="780" cy="720" r="132" fill="none" stroke="#FCD34D" stroke-width="42"/>
+    <line x1="882" y1="822" x2="956" y2="896" stroke="#FCD34D" stroke-width="54" stroke-linecap="round"/>
+    <circle cx="780" cy="720" r="84" fill="none" stroke="#ffffff" stroke-width="9" stroke-dasharray="16 20" stroke-opacity="0.75"/>
+  </g>
+</svg>
+</body>
+</html>
+
